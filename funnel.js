@@ -226,9 +226,11 @@
         const mailFalsch = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
         f.name.setAttribute('aria-invalid', String(nameFalsch));
         f.email.setAttribute('aria-invalid', String(mailFalsch));
-        if (nameFalsch || mailFalsch) {
-          formFehler(nameFalsch ? 'Bitte gib deinen Namen an.' : 'Bitte prüfe deine E-Mail-Adresse.');
-          (nameFalsch ? f.name : f.email).focus();
+        const telFalsch = f.telefon.value.replace(/\D/g, '').length < 8;
+        f.telefon.setAttribute('aria-invalid', String(telFalsch));
+        if (nameFalsch || mailFalsch || telFalsch) {
+          formFehler(nameFalsch ? 'Bitte gib deinen Namen an.' : mailFalsch ? 'Bitte prüfe deine E-Mail-Adresse.' : 'Bitte gib deine WhatsApp-Nummer an.');
+          (nameFalsch ? f.name : mailFalsch ? f.email : f.telefon).focus();
           return;
         }
         bu.formFehler.hidden = true;
